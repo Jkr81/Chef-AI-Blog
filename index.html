@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F1E8">
+<title>Chef AI: Final Project Blog</title>
+<meta name="description" content="Chef AI turns the ingredients you already have into recipes in the style of a famous chef. Design with AI final project, Fall 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F1E8; --paper:#FFFDF9; --ink:#241C17; --ink2:#5C4F45; --line:#E6DACB;
+  --tomato:#D2552B; --tomato-d:#B4441F; --basil:#4F7042; --basil-l:#E4EDDD; --butter:#F4D58D;
+  --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:var(--tomato-d)}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;line-height:1.15}
+img{max-width:100%;display:block}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px 24px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav .brand{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
+nav a.l{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap}
+nav a.l:hover{color:var(--tomato)}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 20% 20%,#E0693B 0%,#C2471F 55%,#9E3614 100%);color:#fff}
+.hero .in{max-width:1080px;margin:0 auto;padding:88px 24px 80px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(48px,7vw,84px);margin:14px 0 18px}
+.hero p.lede{font-size:21px;line-height:1.5;opacity:.95;max-width:560px}
+.hero .meta{margin-top:28px;font-size:15px;opacity:.85}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none}
+.btn.w{background:#fff;color:var(--tomato-d)}
+.btn.o{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.hero .logo{width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;justify-self:center}
+.hero .logo svg{width:170px;height:170px}
+
+/* layout */
+main{max-width:1080px;margin:0 auto;padding:0 24px}
+section.s{padding:72px 0;border-bottom:1px solid var(--line)}
+section.s:last-of-type{border-bottom:none}
+.num{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--tomato);letter-spacing:.06em}
+section.s > h2{font-size:clamp(34px,4.5vw,48px);margin:6px 0 22px}
+h3{font-size:25px;margin:40px 0 12px}
+p{margin:0 0 16px;max-width:760px}
+ul.b,ol.b{margin:0 0 18px 22px;max-width:760px}
+ul.b li,ol.b li{margin-bottom:8px}
+.lead{font-size:20px;color:var(--ink2);max-width:760px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.grid2>*,.grid3>*,.team>*,.proto>*{min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h4{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+.card p{font-size:15.5px;margin:0;color:var(--ink2)}
+.chefs .card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.card .tag.soon{color:var(--tomato-d);background:#FFE6DA}
+.card .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--basil);background:var(--basil-l);padding:4px 9px;border-radius:999px;margin-bottom:10px}
+
+figure{margin:28px 0}
+figure img{border-radius:16px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--ink2);margin-top:10px}
+
+table{width:100%;border-collapse:collapse;font-size:15px;margin:20px 0;background:var(--paper);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:14px 16px;background:#F1E7D9}
+td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+tr.us td{background:#FFF3EC}
+.tablewrap{overflow-x:auto}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0}
+.flow span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.flow span.ai{border-color:var(--tomato);background:#FFF3EC;color:var(--tomato-d)}
+.flow i{font-style:normal;color:var(--ink2)}
+
+.callout{border-left:4px solid var(--tomato);background:#FFF3EC;padding:16px 20px;border-radius:0 14px 14px 0;margin:24px 0;max-width:760px}
+.callout p{margin:0}
+
+.todo{background:#FFF4CC;border:2px dashed #D9A400;border-radius:12px;padding:3px 8px;font-weight:600;color:#6B4E00}
+div.todo{display:block;padding:18px 20px;margin:20px 0;max-width:760px}
+
+.proto{display:grid;grid-template-columns:420px 1fr;gap:40px;align-items:start;margin:28px 0}
+.proto iframe{width:420px;height:860px;border:none;border-radius:24px;background:#2B2420;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.video{aspect-ratio:16/9;width:100%;border-radius:18px;background:var(--ink);color:#E9DCCB;display:grid;place-items:center;text-align:center;padding:24px;margin:24px 0}
+
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.refs{font-size:15px;color:var(--ink2);padding-left:22px;max-width:860px}
+.refs li{margin-bottom:10px}
+footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px}
+
+@media (max-width:860px){
+  .hero .in{grid-template-columns:1fr;padding:64px 24px}
+  .hero .logo{display:none}
+  .grid3,.grid2,.team{grid-template-columns:1fr}
+  .proto{grid-template-columns:1fr}
+  .proto iframe{width:100%;max-width:420px;height:760px;justify-self:center}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="brand" href="#top">Chef AI</a>
+  <a class="l" href="#intro">Introduction</a>
+  <a class="l" href="#related">Related Work</a>
+  <a class="l" href="#design">Design &amp; Development</a>
+  <a class="l" href="#evaluation">Evaluation</a>
+  <a class="l" href="#demo">Demo</a>
+  <a class="l" href="#refs">References</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="in">
+  <div>
+    <p class="kick">Design with AI · Final Project · Fall 2026</p>
+    <h1>Chef AI</h1>
+    <p class="lede">Cook like your favorite chef with what's already in your kitchen. Chef AI turns the ingredients you have into a recipe written in the style of a famous chef.</p>
+    <div class="cta">
+      <a class="btn w" href="https://jkr81.github.io/Chef-AI/">Try the prototype</a>
+      <a class="btn o" href="https://github.com/Jkr81/Chef-AI">View the code</a>
+    </div>
+    <p class="meta">Josh Rocha · Joshua Yepes · Avery Kingsepp</p>
+  </div>
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <path d="M30 52c-10 0-16-8-16-16 0-10 9-17 19-15 3-9 12-15 22-14 7 0 13 4 16 9 4-3 9-5 14-4 11 1 18 12 15 22-2 7-8 12-15 13v7H30z" fill="#fff"/>
+      <rect x="34" y="60" width="52" height="10" rx="3" fill="#fff" opacity=".85"/>
+      <circle cx="60" cy="92" r="20" fill="#fff"/>
+      <circle cx="53" cy="89" r="2.6" fill="#C2471F"/><circle cx="67" cy="89" r="2.6" fill="#C2471F"/>
+      <path d="M52 97c4 4 12 4 16 0" stroke="#C2471F" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div></header>
+
+<main>
+
+<!-- 1. INTRODUCTION -->
+<section class="s" id="intro">
+  <p class="num">01</p>
+  <h2>Introduction</h2>
+  <p class="lead">Most people open the fridge, see a random mix of ingredients, and either order takeout or let food go to waste. Chef AI starts from what you already have and gives you something worth cooking.</p>
+
+  <h3>The goal</h3>
+  <p>Chef AI helps users turn ingredients they already have into meals inspired by famous chefs. The user scans or types their ingredients, picks a chef, and gets a recipe tailored to their diet, available time and cooking equipment. Drawing on curated recipe sources, the AI writes the recipe with the techniques and flavor balance of that chef's cooking.</p>
+  <p>We set out to do three things:</p>
+  <ul class="b">
+    <li><b>Make creative cooking more accessible</b>, so a beginner can make a dish that feels thought-out instead of improvised.</li>
+    <li><b>Reduce food waste</b> by building meals around what is already in the kitchen, not a shopping list.</li>
+    <li><b>Help users explore new flavors and techniques</b> by borrowing a real chef's approach to cooking.</li>
+  </ul>
+
+  <h3>Target users</h3>
+  <p>Home cooks, especially <b>beginners</b> and <b>busy people</b> (students, young professionals) who want a good meal from limited ingredients without planning ahead or buying anything new.</p>
+
+  <h3>Why this is an AI app</h3>
+  <p>A normal recipe app searches a fixed database and shows you recipes you mostly can't make. Chef AI uses AI at the two points where a fixed database fails:</p>
+  <div class="grid3">
+    <div class="card"><span class="tag">Computer vision</span><h4>Ingredient recognition</h4><p>A photo of the fridge or counter becomes a structured ingredient list, with a confidence score for each item. Uncertain items are flagged for the user instead of guessed.</p></div>
+    <div class="card"><span class="tag">LLM + RAG</span><h4>Chef-style recipe generation</h4><p>A large language model retrieves real recipes from a chef's knowledge base and uses them as style examples to write a <i>new</i> recipe that uses only the user's ingredients.</p></div>
+    <div class="card"><span class="tag">Conversational AI</span><h4>Customize chat</h4><p>After the recipe is made, the user can say "I don't have an oven" or "make it dairy-free," and the chatbot rewrites the recipe in the same conversation.</p></div>
+  </div>
+  <p>The combination of free-form ingredients, a chosen chef style, and constraints (time, diet, equipment) has too many possibilities for a lookup table. The model has to <i>generate</i> an answer for each combination, which is what makes this an AI app rather than a filter on a recipe site.</p>
+</section>
+
+<!-- 2. RELATED WORK -->
+<section class="s" id="related">
+  <p class="num">02</p>
+  <h2>Related Work</h2>
+  <p>Several apps already help people decide what to cook. We looked at four that overlap with Chef AI in different ways: ingredient-based search, AI recipe generation, and photo recognition.</p>
+
+  <div class="tablewrap"><table>
+    <tr><th>App</th><th>What it does</th><th>Pros</th><th>Cons</th></tr>
+    <tr>
+      <td>SuperCook</td>
+      <td>Recipe search engine by ingredient. Users check off what's in their pantry from a list of 2,000+ ingredients, and it shows only recipes they can make, drawn from 11 million recipes on 18,000 sites.<sup>[1]</sup></td>
+      <td>Huge library; every result is makeable; voice dictation to add ingredients; directly targets food waste.</td>
+      <td>Search, not generation. Results are other people's recipes, so there's no adapting to time or equipment, and users report many near-duplicate results.<sup>[1]</sup> Pantry entry is manual.</td>
+    </tr>
+    <tr>
+      <td>Samsung Food</td>
+      <td>AI food platform built on Whisk. Saves recipes from anywhere, makes shopping lists, and has a Personalize Recipe feature that uses LLMs to adapt a recipe (vegan, healthier, fusion).<sup>[2][3]</sup> Its premium tier adds Vision AI that recognizes ingredients in phone photos.<sup>[4]</sup></td>
+      <td>Strong personalization; connected-kitchen features (send to oven, Family Hub fridge); large recipe base.</td>
+      <td>Starts from an existing recipe, not from what you have. Photo recognition and the best AI features are behind Samsung Food+, and some features work best with Samsung appliances.</td>
+    </tr>
+    <tr>
+      <td>SideChef</td>
+      <td>Guided step-by-step cooking app. Its RecipeGen AI turns a photo of a finished dish into a shoppable step-by-step recipe.<sup>[5]</sup></td>
+      <td>Excellent guided cooking for beginners; photo-to-recipe is impressive; smart-oven support.</td>
+      <td>The photo is of a <i>dish you want</i>, not the ingredients you have, so it pushes you toward shopping. Many features are tied to grocery retailers and a $4.99/month premium plan.<sup>[6]</sup></td>
+    </tr>
+    <tr>
+      <td>ChefGPT</td>
+      <td>LLM recipe generator. "PantryChef" mode writes a recipe from the ingredients you type; other modes handle meal plans and macros.<sup>[7][8]</sup></td>
+      <td>Truly generative; considers tools, time and skill; closest to our idea.</td>
+      <td>Text entry only for ingredients; generic voice with no grounding in a real chef or cookbook; free tier is limited to a few recipes per month.<sup>[9]</sup></td>
+    </tr>
+    <tr class="us">
+      <td>Chef AI (ours)</td>
+      <td>Scan or type ingredients → verify → pick a chef → generate a recipe grounded in that chef's real recipes → refine in chat.</td>
+      <td>Starts from what you have; human verification step; chef style grounded by RAG on real, cited recipes; constraints for diet, time and equipment.</td>
+      <td>Prototype stage: two chef models so far, and image recognition is simulated in the app.</td>
+    </tr>
+  </table></div>
+
+  <div class="callout"><p><b>The gap we're filling:</b> ingredient-based apps (SuperCook) don't generate, and generative apps (ChefGPT, Samsung Food) don't ground their output in a recognizable cooking style. Chef AI combines ingredient-first input with retrieval from a specific chef's real recipes, so the result is both something you can make tonight and something with a point of view.</p></div>
+</section>
+
+<!-- 3. DESIGN & DEVELOPMENT -->
+<section class="s" id="design">
+  <p class="num">03</p>
+  <h2>Design and Development</h2>
+  <p class="lead">We designed the experience on paper first, built a clickable phone prototype in HTML/CSS/JS, and built the AI recipe engine separately in Google Colab, one notebook per chef.</p>
+
+  <h3>3.1 User flow</h3>
+  <div class="flow">
+    <span>Launch</span><i>→</i><span>Main page</span><i>→</i><span>Generate Meal</span><i>→</i><span class="ai">Scan ingredients</span><i>→</i><span>Verify</span><i>→</i><span class="ai">Brewing (generate)</span><i>→</i><span>Your recipe</span><i>→</i><span class="ai">Customize chat</span><i>/</i><span>Save</span>
+  </div>
+  <p>The highlighted steps are where AI does the work. Everything else is there to collect the user's constraints clearly and to keep the user in control of what the AI does.</p>
+
+  <h3>3.2 Wireframes</h3>
+  <figure>
+    <img src="img/wireframes.jpg" alt="Hand-drawn wireframes of the eight Chef AI screens connected by arrows">
+    <figcaption>Figure 1. Paper wireframes of the eight screens and how they connect.</figcaption>
+  </figure>
+
+  <h3>3.3 Prototype</h3>
+  <p>We turned the wireframes into a clickable, mobile-first prototype hosted on GitHub Pages. It runs on a phone or in a desktop browser. Try it right here:</p>
+  <div class="proto">
+    <iframe src="https://jkr81.github.io/Chef-AI/" title="Chef AI clickable prototype"></iframe>
+    <div>
+      <h4 style="font-family:var(--serif);font-size:22px;margin-bottom:10px">What each screen does</h4>
+      <ul class="b">
+        <li><b>Main page:</b> one clear call to action (Generate Meal), past meals, and a scrolling row of chefs for inspiration.</li>
+        <li><b>Generate Meal:</b> ingredients (typed or scanned), chef cards with an ⓘ button that flips to describe the chef's style, meal type, difficulty, servings, time (presets or a custom slider), dietary restrictions and equipment. A "Make Your Own" option generates with no chef style.</li>
+        <li><b>Scan:</b> boxes appear around detected ingredients with a confidence score. Low-confidence items are drawn with a dashed yellow box.</li>
+        <li><b>Verification:</b> the user confirms or unchecks each item; uncertain items start unchecked and say "Not sure… Is this right?"</li>
+        <li><b>Brewing:</b> step-by-step progress (reading ingredients, matching the chef's style, checking diet and equipment, writing steps).</li>
+        <li><b>Your Recipe:</b> cook time, servings, scaled measurements, steps, a "chef's touch" note, and an AI disclosure with allergens and safe cooking temperatures.</li>
+        <li><b>Customize:</b> chat with quick-reply chips (No oven, Dairy-free, Spicier, Swap breadcrumbs). Changed steps are highlighted on the recipe.</li>
+      </ul>
+      <p style="font-size:14px;color:var(--ink2)">Open it full screen: <a href="https://jkr81.github.io/Chef-AI/">jkr81.github.io/Chef-AI</a></p>
+    </div>
+  </div>
+  <figure>
+    <img src="img/prototype-screens.jpg" alt="Eight phone screens of the Chef AI prototype" style="max-width:min(640px,100%)">
+    <figcaption>Figure 2. The eight prototype screens (Progress Report 1 version).</figcaption>
+  </figure>
+
+  <h3>3.4 Designing agentive technology</h3>
+  <p>We used the agentive-technology questions from class to guide how the AI and the user share control.</p>
+  <div class="grid2">
+    <div class="card"><h4>Conceptual model</h4><p>"Show the chef what's in your kitchen, tell them your limits, and they'll write you a recipe." The user plays the role of a diner talking to a chef who adapts to what's available.</p></div>
+    <div class="card"><h4>Signifiers</h4><p>A single Start button, a glowing Generate Meal button, a camera icon inside the ingredient field, ⓘ buttons on chef cards, checkboxes on verification, and chat chips that show example requests.</p></div>
+    <div class="card"><h4>Feedback</h4><p>Live detection boxes and a running count while scanning, confidence scores, brewing progress steps, a "✓ Recipe updated" note in chat, highlighted changed steps, and toasts (e.g. "Saved to Past Meals").</p></div>
+    <div class="card"><h4>Setup</h4><p>The Generate Meal form is the setup stage: the user sets ingredients, chef, meal, difficulty, servings, time, diet and equipment once. Scanned ingredients pre-fill the form.</p></div>
+    <div class="card"><h4>Runtime monitoring &amp; notification</h4><p>The brewing screen shows what the AI is doing at each step instead of a blank spinner, so the user knows it's working and what it's considering.</p></div>
+    <div class="card"><h4>Handling exceptions &amp; hand-off</h4><p>Low-confidence ingredients are handed to the user to confirm. If no ingredients are entered, the app asks for one. The chat is the hand-off: whenever the recipe doesn't fit, the user takes over and steers it.</p></div>
+  </div>
+
+  <h3>3.5 The AI recipe engine (RAG)</h3>
+  <p>We built one Google Colab notebook per chef using the same structure, so new chefs can be added by swapping in a new knowledge base. Joshua Yepes built the <b>Bobby Flay</b> notebook and Josh Rocha built the <b>Anthony Bourdain</b> notebook. The other chefs shown in the app (Gordon Ramsay and Make Your Own) are UI placeholders for future models.</p>
+
+  <div class="grid3 chefs">
+    <div class="card"><img src="img/chef-flay.jpg" alt="Illustrated avatar of Bobby Flay"><span class="tag">Model built</span><h4>Bobby Flay</h4><p>High-heat searing and charring, smoky chiles, sweet glazes, and bright citrus or vinegar finishes.</p></div>
+    <div class="card"><img src="img/chef-bourdain.jpg" alt="Illustrated avatar of Anthony Bourdain"><span class="tag">Model built</span><h4>Anthony Bourdain</h4><p>French brasserie fundamentals, rustic comfort, rich pan reductions, and bold street-food flavors without fuss.</p></div>
+    <div class="card"><img src="img/chef-ramsay.jpg" alt="Illustrated avatar of Gordon Ramsay"><span class="tag soon">Coming next</span><h4>Gordon Ramsay</h4><p>Fast, fiery pan technique, crisp sears, butter basting and restaurant-sharp seasoning. Shown in the app; model not built yet.</p></div>
+  </div>
+
+  <div class="flow">
+    <span>User ingredients + constraints</span><i>→</i><span class="ai">Embed query</span><i>→</i><span class="ai">Retrieve closest chef recipes</span><i>→</i><span class="ai">Gemini writes new recipe</span><i>→</i><span>Recipe + safety notes</span><i>→</i><span class="ai">Customize in same chat</span>
+  </div>
+
+  <ul class="b">
+    <li><b>Knowledge base:</b> each chef has <b>3 style playbooks</b> (technique, flavor balance, how the chef handles different ingredient types) and <b>12 structured reference recipes</b>. Every recipe is tagged with meal type, cook time, difficulty, equipment, ingredients, technique and flavor profile, and dietary swaps. The Bourdain recipes come from his books <i>Les Halles Cookbook</i> and <i>Appetites</i>, each with a source link.</li>
+    <li><b>Retrieval:</b> recipes are embedded with <code>gemini-embedding-001</code> and stored in ChromaDB. The user's ingredients retrieve the closest recipes, which the model uses as style examples, not as recipes to copy.</li>
+    <li><b>Generation:</b> Gemini writes a new recipe. The style playbooks are always sent as system instructions, so the chef's voice holds even when no reference recipe matches the ingredients.</li>
+    <li><b>Strict rules:</b> use <b>only</b> the user's ingredients (plus basic pantry items like oil and salt); the chef's style comes from technique and flavor balance, not from adding signature ingredients the user doesn't have. Respect time, diet and equipment. Always include allergen and food-safety notes.</li>
+    <li><b>Customize:</b> <code>customize_recipe()</code> keeps the same chat open, so a follow-up like "I don't have an oven, can you make it stovetop only?" rewrites the existing recipe.</li>
+  </ul>
+
+  <div class="grid2">
+    <figure style="margin:0"><img src="img/flay-demo.jpg" alt="Code calling generate_recipe with canned chickpeas, frozen spinach, eggs, an apple and tortillas"><figcaption>Figure 3. Bobby Flay notebook: a "random fridge" test with ingredients that match no reference recipe.</figcaption></figure>
+    <figure style="margin:0"><img src="img/flay-customize.jpg" alt="Code calling customize_recipe and generate_recipe with chicken parm ingredients"><figcaption>Figure 4. Customizing in the same chat, and the chicken parm inputs used in the prototype.</figcaption></figure>
+  </div>
+  <figure>
+    <img src="img/bourdain-kb.jpg" alt="Knowledge base entry for Anthony Bourdain's Macau-style pork chop sandwich">
+    <figcaption>Figure 5. One Anthony Bourdain knowledge-base entry, with its source, meal, time, difficulty, equipment, dietary adaptations, ingredients and technique.</figcaption>
+  </figure>
+
+  <h3>3.6 Image recognition</h3>
+  <p>In the prototype, ingredient recognition is <b>simulated</b>: the scan screen plays back a fixed set of detections with confidence scores (e.g. chicken breast 96%, breadcrumbs 54%). We kept it simulated so we could design and test the most important part of the interaction, how the user reviews and corrects what the AI saw, without depending on a trained vision model. In a full version this step would be an object-detection or vision-language model returning the same structure: ingredient name, bounding box and confidence.</p>
+
+  <h3>3.7 Tools and stack</h3>
+  <ul class="b">
+    <li><b>Front end:</b> HTML, CSS and vanilla JavaScript; mobile-first layout; hosted on GitHub Pages.</li>
+    <li><b>AI:</b> Google Gemini API (generation), <code>gemini-embedding-001</code> (embeddings), ChromaDB (vector store), in Google Colab.</li>
+    <li><b>Design:</b> paper wireframes, then built directly in code.</li>
+  </ul>
+
+  <h3>3.8 Changes since the proposal</h3>
+  <ul class="b">
+    <li><b>Narrowed the scope</b> from a broader kitchen-organizer idea to chef-style recipe generation from ingredients you already have.</li>
+    <li><b>Refined the screens,</b> especially Generate Meal: 2×2 chef cards that flip to describe each chef's style, a custom time slider, equipment options, and a "Make Your Own" mode with no chef style.</li>
+    <li><b>Added interactions</b> to every button and page, so the whole flow is clickable.</li>
+    <li><b>Built the AI per chef</b> in Colab (Bobby Flay and Anthony Bourdain) with a shared structure, instead of one general model. The models are not yet connected to the front end, so the in-app chat uses scripted replies that mirror the notebooks' behavior.</li>
+    <li><b>Kept image recognition simulated</b> in the prototype.</li>
+  </ul>
+</section>
+
+<!-- 4. EVALUATION -->
+<section class="s" id="evaluation">
+  <p class="num">04</p>
+  <h2>Evaluation</h2>
+  <p class="lead">We evaluated Chef AI in two ways: how well the AI models generate recipes, and how the experience holds up for users. We also reviewed the ethical implications of the design.</p>
+
+  <h3>4.1 Model evaluation</h3>
+  <p>We tested both chef models (Bobby Flay and Anthony Bourdain) with three questions:</p>
+  <div class="grid3">
+    <div class="card"><span class="tag">Test 1</span><h4>Constraint following</h4><p>Given ingredients and constraints, does the recipe use only those ingredients and respect time, diet and equipment?</p></div>
+    <div class="card"><span class="tag">Test 2</span><h4>Chef distinctiveness</h4><p>Given the <i>same</i> ingredients, does switching the chef produce a recognizably different recipe?</p></div>
+    <div class="card"><span class="tag">Test 3</span><h4>Style fidelity</h4><p>How closely does a generated recipe compare to the chef's actual recipes? (Held-out test: build the knowledge base from about 80% of the chef's recipes and compare against the other 20%.)</p></div>
+  </div>
+
+  <div class="todo">
+    <b>PLACEHOLDER: model evaluation results</b><br>
+    For each test, add: number of test prompts, how each was scored (e.g. pass/fail, 1–5 rating, who rated), results per chef, and one or two example outputs.<br>
+    Test 1: __ / __ recipes used only the given ingredients; __ / __ respected all constraints.<br>
+    Test 2: __ / __ blind raters could tell which chef wrote which recipe.<br>
+    Test 3: average style-similarity score __ (Flay) vs __ (Bourdain).
+  </div>
+
+  <h3>4.2 User experience evaluation</h3>
+  <div class="todo">
+    <b>PLACEHOLDER: user testing</b><br>
+    Number of participants and who they were (e.g. __ college students who cook at home), the tasks they did in the prototype (e.g. scan, verify, generate, customize), what you measured (task completion, time, ease rating, comments), and the results.<br>
+    Key findings: (1) ___ (2) ___ (3) ___<br>
+    Changes made because of feedback: ___
+  </div>
+
+  <h3>4.3 Where the AI can fail</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Failure</th><th>Consequence</th><th>How the design handles it</th></tr>
+    <tr><td>Wrong ingredient detected</td><td>Recipe uses something the user doesn't have, or misses an allergen.</td><td>Confidence scores; low-confidence items start unchecked; required verification step; "Add something we missed."</td></tr>
+    <tr><td>Model adds ingredients</td><td>Recipe can't be made; defeats the food-waste goal.</td><td>System instruction to use only the user's ingredients; Test 1 measures this.</td></tr>
+    <tr><td>Unsafe cooking advice</td><td>Undercooked meat, foodborne illness.</td><td>Every recipe carries safe-temperature notes (e.g. chicken to 165°F / 74°C, per USDA<sup>[10]</sup>).</td></tr>
+    <tr><td>Allergen missed</td><td>Allergic reaction.</td><td>Allergen list on every recipe, dietary-restriction filters, and a disclosure telling users to double-check.</td></tr>
+    <tr><td>Style is off or generic</td><td>The chef feature feels like a gimmick.</td><td>Style playbooks always in the prompt; RAG examples from real recipes; Tests 2 and 3.</td></tr>
+  </table></div>
+
+  <h3>4.4 Ethical implications</h3>
+  <div class="grid2">
+    <div class="card"><h4>Transparency</h4><p>Every recipe is labeled as AI-generated, and the chef badge says "Inspired by," not "by." The chat discloses that it is a bot. Users are never led to think a real chef wrote or approved the recipe.</p></div>
+    <div class="card"><h4>Use of real chefs' names and work</h4><p>The app uses real chefs' names and a style learned from their published recipes. We cite the source of every reference recipe and generate new recipes rather than reproducing theirs. A public release would need permission from the chefs or their estates; Anthony Bourdain is no longer living, which makes consent from his estate especially important.</p></div>
+    <div class="card"><h4>Privacy</h4><p>Fridge photos can show more than food (people, home interiors, labels with names). A full version should process images for ingredients only, not store them, and not use them for training without consent. Saved meals and dietary restrictions should stay on the user's account.</p></div>
+    <div class="card"><h4>Bias</h4><p>Both current chefs cook mostly American and French food, and "basic pantry items" assumes a Western kitchen. Vision models may also recognize some cuisines' ingredients better than others. Adding chefs and ingredients from more food cultures is a priority.</p></div>
+    <div class="card"><h4>Safety and over-reliance</h4><p>AI can sound confident while being wrong. Allergen and food-safety notes appear on every recipe, and the design keeps the user in the loop at verification and in chat rather than treating the output as final.</p></div>
+    <div class="card"><h4>Benefit to society</h4><p>The app's main purpose is to reduce food waste and make cooking at home easier and more approachable for beginners, which can save money and encourage healthier eating.</p></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="s" id="demo">
+  <p class="num">05</p>
+  <h2>Demo video</h2>
+  <div class="video"><div><p style="font-family:var(--serif);font-size:26px;color:#fff;margin:0 auto 8px">Demo video coming soon</p><p style="margin:0 auto;font-size:15px">PLACEHOLDER: replace this box with the YouTube or Drive embed.</p></div></div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="s" id="conclusion">
+  <p class="num">06</p>
+  <h2>Conclusion and future work</h2>
+  <p>Chef AI shows that an ingredient-first cooking app can do more than search: by grounding an LLM in a specific chef's real recipes, it can write something new that still has a recognizable style, while the verification step and chat keep the user in control.</p>
+  <p>Next steps:</p>
+  <ul class="b">
+    <li>Connect the Colab models to the app through an API so the in-app chat uses the real models.</li>
+    <li>Replace the simulated scan with a real ingredient-recognition model.</li>
+    <li>Add more chefs (starting with Gordon Ramsay) and more food cultures.</li>
+    <li>Add personalization: remembered pantry staples, dislikes and skill level, and a "use soon" flag for ingredients about to expire.</li>
+  </ul>
+</section>
+
+<!-- TEAM -->
+<section class="s" id="team">
+  <p class="num">07</p>
+  <h2>Team</h2>
+  <div class="team">
+    <div class="card"><h4>Josh Rocha</h4><p>UX/UI and front-end prototype (HTML/CSS/JS), image recognition design, Anthony Bourdain RAG notebook.</p></div>
+    <div class="card"><h4>Joshua Yepes</h4><p>UX/UI and front-end prototype (HTML/CSS/JS), image recognition design, Bobby Flay RAG notebook.</p></div>
+    <div class="card"><h4>Avery Kingsepp</h4><p>Evaluation: model testing (constraint following, chef distinctiveness, style fidelity) and user experience testing.</p></div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="s" id="refs">
+  <p class="num">08</p>
+  <h2>References</h2>
+  <ol class="refs">
+    <li>SuperCook Recipe By Ingredient. Apple App Store. <a href="https://apps.apple.com/us/app/id1477747816">apps.apple.com/us/app/id1477747816</a></li>
+    <li>Samsung Newsroom (2023). "Samsung Announces Global Launch of Samsung Food, an AI-powered, Personalized Food and Recipe Service." <a href="https://news.samsung.com/global/samsung-announces-global-launch-of-samsung-food-an-ai-powered-personalized-food-and-recipe-service">news.samsung.com</a></li>
+    <li>Samsung. "Samsung Food." <a href="https://www.samsung.com/us/explore/brand/samsung-food/">samsung.com/us/explore/brand/samsung-food</a></li>
+    <li>Samsung Newsroom UK (2024). "Upgraded Samsung Food Raises the Bar for Food Experiences at IFA 2024." <a href="https://news.samsung.com/uk/upgraded-samsung-food-raises-the-bar-for-food-experiences-at-ifa-2024">news.samsung.com/uk</a></li>
+    <li>SideChef (2024). "Discover SideChef's New RecipeGen AI Beta Feature." <a href="https://business.sidechef.com/press-releases/sidechef-announces-recipegen-ai-beta-feature">business.sidechef.com</a></li>
+    <li>SideChef: Easy Cooking Recipes. Apple App Store. <a href="https://apps.apple.com/us/app/sidechef/id905229928">apps.apple.com/us/app/sidechef/id905229928</a></li>
+    <li>ChefGPT. Apple App Store. <a href="https://apps.apple.com/us/app/chefgpt/id6449961549">apps.apple.com/us/app/chefgpt/id6449961549</a></li>
+    <li>ChefGPT. Product Hunt. <a href="https://www.producthunt.com/products/chefgpt">producthunt.com/products/chefgpt</a></li>
+    <li>Niche Pursuits. "ChefGPT." <a href="https://www.nichepursuits.com/chefgpt">nichepursuits.com/chefgpt</a></li>
+    <li>USDA Food Safety and Inspection Service. "Safe Minimum Internal Temperature Chart." <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart">fsis.usda.gov</a></li>
+    <li>Lewis, P. et al. (2020). "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks." NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401">arxiv.org/abs/2005.11401</a></li>
+    <li>Google. Gemini API documentation. <a href="https://ai.google.dev/gemini-api/docs">ai.google.dev/gemini-api/docs</a></li>
+    <li>Chroma. Chroma documentation. <a href="https://docs.trychroma.com">docs.trychroma.com</a></li>
+    <li>Bourdain, A. (2004). <i>Anthony Bourdain's Les Halles Cookbook</i>. Bloomsbury.</li>
+    <li>Bourdain, A. &amp; Woolever, L. (2016). <i>Appetites: A Cookbook</i>. Ecco.</li>
+  </ol>
+</section>
+
+</main>
+<footer>Chef AI</footer>
+</body>
+</html>
