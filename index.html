@@ -319,7 +319,7 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
 <section class="s" id="evaluation">
   <p class="num">04</p>
   <h2>Evaluation</h2>
-  <p class="lead">We evaluated the AI recipe engine with three tests: whether it follows the user's ingredients and constraints, whether switching chefs actually changes the recipe, and how close it gets to a chef's real recipes it has never seen. We also reviewed the ethical implications of the design.</p>
+  <p class="lead">We evaluated the AI recipe engine with three tests: whether it follows the user's ingredients and constraints, whether switching chefs actually changes the recipe, and how close it gets to a chef's real recipes it has never seen. We also had five people try the prototype, and we reviewed the ethical implications of the design.</p>
   <p>Full evaluation, with every prompt, generated recipe and score: <a href="https://docs.google.com/document/d/12LkpF-rJ04U1PrK6u49PCLLQJx1Dn9viFUGTtF86w-o/edit?usp=sharing">Chef AI evaluation (Google Doc)</a></p>
 
   <h3>4.1 Test design</h3>
@@ -416,14 +416,17 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
   <p>Without seeing the target recipes, retrieval found structurally similar references to borrow from. For example, it used Flay's Sweet and Spicy Steak for the pork chops and Bourdain's Caesar dressing for the tartare. It also respected the equipment input sensibly: with "Stovetop" selected for steak tartare, it used the pan only to toast the bread and never cooked the beef.</p>
   <div class="callout"><p><b>Result:</b> 45 / 48 overall (94%): Flay 23/24, Bourdain 22/24. The main miss shows a limit of the approach: Bourdain's general pan-deglazing rule in the style playbook overrode the specialized frying method in the Korean fried chicken, so broad style rules can win over dish-specific technique.</p></div>
 
-  <h3>4.5 Limitations</h3>
+  <h3>4.5 User experience evaluation</h3>
+  <p>Five friends each went through the clickable prototype once, from the main page to the finished recipe. All 5 liked the app flow and said they would use this app if we developed it past its prototype stage.</p>
+
+  <h3>4.6 Limitations</h3>
   <ul class="b">
     <li>Sample sizes are small (6 responses in Test 1, 8 recipes in Test 2, 4 held-out recipes in Test 3), and scores were assigned by our team rather than blind outside raters.</li>
     <li>Test 1 was run on the Bobby Flay model only, because both models share the same pipeline.</li>
-    <li>We did not run user testing of the prototype, so these results describe the AI's output, not how easy the app is to use.</li>
+    <li>User testing was informal: 5 friends, one pass through the prototype each, with no timed tasks or usability scale.</li>
   </ul>
 
-  <h3>4.6 Where the AI can fail</h3>
+  <h3>4.7 Where the AI can fail</h3>
   <div class="tablewrap"><table>
     <tr><th>Failure</th><th>Consequence</th><th>How the design handles it</th></tr>
     <tr><td>Wrong ingredient detected</td><td>Recipe uses something the user doesn't have, or misses an allergen.</td><td>Confidence scores; low-confidence items start unchecked; required verification step; "Add something we missed."</td></tr>
@@ -433,7 +436,7 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
     <tr><td>Style is off or generic</td><td>The chef feature feels like a gimmick.</td><td>Style playbooks always in the prompt; RAG examples from real recipes; Tests 2 and 3.</td></tr>
   </table></div>
 
-  <h3>4.7 Ethical implications</h3>
+  <h3>4.8 Ethical implications</h3>
   <div class="grid2">
     <div class="card"><h4>Transparency</h4><p>Every recipe is labeled as AI-generated, and the chef badge says "Inspired by," not "by." The chat discloses that it is a bot. Users are never led to think a real chef wrote or approved the recipe.</p></div>
     <div class="card"><h4>Use of real chefs' names and work</h4><p>The app uses real chefs' names and a style learned from their published recipes. We cite the source of every reference recipe and generate new recipes rather than reproducing theirs. A public release would need permission from the chefs or their estates; Anthony Bourdain is no longer living, which makes consent from his estate especially important.</p></div>
@@ -448,7 +451,8 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
 <section class="s" id="demo">
   <p class="num">05</p>
   <h2>Demo video</h2>
-  <div class="video"><div><p style="font-family:var(--serif);font-size:26px;color:#fff;margin:0 auto 8px">Demo video coming soon</p><p style="margin:0 auto;font-size:15px">PLACEHOLDER: replace this box with the YouTube or Drive embed.</p></div></div>
+  <div class="video" style="padding:0;overflow:hidden"><iframe src="https://www.youtube.com/embed/FZSwQH_voSc" title="Chef AI demo video" style="width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <p class="small">Can't see the video? <a href="https://youtu.be/FZSwQH_voSc">Watch it on YouTube</a>.</p>
 </section>
 
 <!-- CONCLUSION -->
@@ -460,7 +464,7 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
   <ul class="b">
     <li>Connect the Colab models to the app through an API so the in-app chat uses the real models.</li>
     <li>Replace the simulated scan with a real ingredient-recognition model.</li>
-    <li>Test the prototype with real users, which we did not do for this version.</li>
+    <li>Run larger, structured user testing with timed tasks and a usability scale.</li>
     <li>Add more chefs (starting with Gordon Ramsay) and more food cultures.</li>
     <li>Add personalization: remembered pantry staples, dislikes and skill level, and a "use soon" flag for ingredients about to expire.</li>
   </ul>
