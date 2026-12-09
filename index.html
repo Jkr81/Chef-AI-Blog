@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#F7F1E8">
 <title>Chef AI: Final Project Blog</title>
 <meta name="description" content="Chef AI turns the ingredients you already have into recipes in the style of a famous chef. Design with AI final project, Fall 2026.">
+<link rel="icon" type="image/svg+xml" href="img/chef-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +26,8 @@ img{max-width:100%;display:block}
 nav{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px 24px;overflow-x:auto;scrollbar-width:none}
 nav .in::-webkit-scrollbar{display:none}
-nav .brand{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
+nav .brand{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav .brand img{width:30px;height:auto}
 nav a.l{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap}
 nav a.l:hover{color:var(--tomato)}
 
@@ -41,7 +43,7 @@ nav a.l:hover{color:var(--tomato)}
 .btn.w{background:#fff;color:var(--tomato-d)}
 .btn.o{border:1.5px solid rgba(255,255,255,.7);color:#fff}
 .hero .logo{width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;justify-self:center}
-.hero .logo svg{width:170px;height:170px}
+.hero .logo img{width:190px;height:auto}
 
 /* layout */
 main{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -108,7 +110,7 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
 <body>
 
 <nav><div class="in">
-  <a class="brand" href="#top">Chef AI</a>
+  <a class="brand" href="#top"><img src="img/chef-icon.svg" alt="">Chef AI</a>
   <a class="l" href="#intro">Introduction</a>
   <a class="l" href="#related">Related Work</a>
   <a class="l" href="#design">Design &amp; Development</a>
@@ -129,13 +131,7 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
     <p class="meta">Josh Rocha · Joshua Yepes · Avery Kingsepp</p>
   </div>
   <div class="logo" aria-hidden="true">
-    <svg viewBox="0 0 120 120">
-      <path d="M30 52c-10 0-16-8-16-16 0-10 9-17 19-15 3-9 12-15 22-14 7 0 13 4 16 9 4-3 9-5 14-4 11 1 18 12 15 22-2 7-8 12-15 13v7H30z" fill="#fff"/>
-      <rect x="34" y="60" width="52" height="10" rx="3" fill="#fff" opacity=".85"/>
-      <circle cx="60" cy="92" r="20" fill="#fff"/>
-      <circle cx="53" cy="89" r="2.6" fill="#C2471F"/><circle cx="67" cy="89" r="2.6" fill="#C2471F"/>
-      <path d="M52 97c4 4 12 4 16 0" stroke="#C2471F" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    </svg>
+    <img src="img/chef-icon-white.svg" alt="">
   </div>
 </div></header>
 
