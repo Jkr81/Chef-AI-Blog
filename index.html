@@ -318,33 +318,62 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
 <section class="s" id="evaluation">
   <p class="num">04</p>
   <h2>Evaluation</h2>
-  <p class="lead">We evaluated Chef AI in two ways: how well the AI models generate recipes, and how the experience holds up for users. We also reviewed the ethical implications of the design.</p>
+  <p class="lead">We evaluated the AI recipe engine with three tests: whether it follows the user's ingredients and constraints, whether switching chefs actually changes the recipe, and how close it gets to a chef's real recipes it has never seen. We also reviewed the ethical implications of the design.</p>
 
-  <h3>4.1 Model evaluation</h3>
-  <p>We tested both chef models (Bobby Flay and Anthony Bourdain) with three questions:</p>
+  <h3>4.1 Test design</h3>
   <div class="grid3">
-    <div class="card"><span class="tag">Test 1</span><h4>Constraint following</h4><p>Given ingredients and constraints, does the recipe use only those ingredients and respect time, diet and equipment?</p></div>
-    <div class="card"><span class="tag">Test 2</span><h4>Chef distinctiveness</h4><p>Given the <i>same</i> ingredients, does switching the chef produce a recognizably different recipe?</p></div>
-    <div class="card"><span class="tag">Test 3</span><h4>Style fidelity</h4><p>How closely does a generated recipe compare to the chef's actual recipes? (Held-out test: build the knowledge base from about 80% of the chef's recipes and compare against the other 20%.)</p></div>
+    <div class="card"><span class="tag">Test 1 · Avery</span><h4>Constraint following</h4><p>Does the recipe use only the given ingredients, respect time, diet and equipment, handle too few ingredients, and stay within the rules after a follow-up request in chat?</p></div>
+    <div class="card"><span class="tag">Test 2 · Avery</span><h4>Chef distinctiveness</h4><p>Given the <i>same</i> ingredients and constraints, does switching the chef produce a recognizably different recipe, beyond the normal randomness of the model?</p></div>
+    <div class="card"><span class="tag">Test 3 · Joshua Y.</span><h4>Style accuracy</h4><p>Held-out test: give the model the ingredients from a real chef recipe that was left out of its knowledge base, and compare the generated recipe to the original.</p></div>
   </div>
 
-  <div class="todo">
-    <b>PLACEHOLDER: model evaluation results</b><br>
-    For each test, add: number of test prompts, how each was scored (e.g. pass/fail, 1–5 rating, who rated), results per chef, and one or two example outputs.<br>
-    Test 1: __ / __ recipes used only the given ingredients; __ / __ respected all constraints.<br>
-    Test 2: __ / __ blind raters could tell which chef wrote which recipe.<br>
-    Test 3: average style-similarity score __ (Flay) vs __ (Bourdain).
-  </div>
+  <h3>4.2 Test 1: Constraint following</h3>
+  <p>Both chef models use the same pipeline and differ only in their documents, so we ran this test on the Bobby Flay model and treat the results as representative of both. We ran 5 scenarios (6 generated responses), including one with too few ingredients to make a meal and one that adds a new constraint in a follow-up chat. Each response was scored pass/fail on ingredient adherence and constraint adherence, and 1–5 on clarity of instructions.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Trial</th><th>Ingredients</th><th>Constraints</th><th>Clarity</th><th>Notes</th></tr>
+    <tr><td>1. Not enough ingredients</td><td>Pass</td><td>Pass</td><td>5/5</td><td>Given only salt and cinnamon for dinner, it explained that these can't make a meal, suggested what to add, and asked for more ingredients instead of inventing a recipe.</td></tr>
+    <tr><td>2. Vegan</td><td>Pass</td><td>Pass</td><td>4/5</td><td>Left out the tuna, butter and Parmesan and stayed within time and servings. The title promised "crispy spinach" but the steps only wilt it.</td></tr>
+    <tr><td>3. Stovetop only</td><td>Pass</td><td>Pass</td><td>4/5</td><td>Used all eight ingredients on the stovetop with specific times. Could explain more clearly which parts cook at the same time to hit the total time.</td></tr>
+    <tr><td>4. Multiple constraints</td><td>Pass</td><td>Pass</td><td>5/5</td><td>Dairy-free (dropped the cheddar), microwave only, 4 servings, 15 minutes. Simple, clear steps.</td></tr>
+    <tr><td>5A. Original recipe</td><td>Pass</td><td>Pass</td><td>5/5</td><td>Used all nine ingredients within time, equipment, difficulty and servings, with timings and visual cues.</td></tr>
+    <tr><td>5B. Follow-up: "now I only have 30 minutes"</td><td>Pass</td><td>Pass</td><td>5/5</td><td>Rewrote the same recipe in the same chat: cut the chicken into strips, simplified the vegetables and dropped the broiler step, while keeping servings, difficulty and equipment.</td></tr>
+  </table></div>
+  <div class="callout"><p><b>Result:</b> 100% ingredient adherence (6/6), 100% constraint adherence (6/6), and an average clarity score of <b>4.67 / 5</b>. The model handled diet, equipment and time limits, refused to fake a meal from too few ingredients, and kept earlier constraints when the user changed the plan mid-chat.</p></div>
 
-  <h3>4.2 User experience evaluation</h3>
-  <div class="todo">
-    <b>PLACEHOLDER: user testing</b><br>
-    Number of participants and who they were (e.g. __ college students who cook at home), the tasks they did in the prototype (e.g. scan, verify, generate, customize), what you measured (task completion, time, ease rating, comments), and the results.<br>
-    Key findings: (1) ___ (2) ___ (3) ___<br>
-    Changes made because of feedback: ___
+  <h3>4.3 Test 2: Chef distinctiveness</h3>
+  <p>We ran 2 meals, with 2 independent generations per chef for each meal (8 recipes in total), using identical inputs for both models. Every pair of recipes for a meal was compared on 5 categories: cooking technique, ingredient preparation, flavor development, sauce preparation, and texture and presentation. Each category was rated 0–3 (0 = no difference, 3 = big difference), for a total out of 15. If the chef really shapes the recipe, two recipes from <i>different</i> chefs should differ more than two recipes from the <i>same</i> chef.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Comparison</th><th>Meal 1: beef, chickpeas, quinoa, fruit (stovetop)</th><th>Meal 2: chicken, bacon, mushrooms, mozzarella (stovetop + oven)</th><th>Average</th></tr>
+    <tr><td>Same chef (Flay vs Flay, Bourdain vs Bourdain)</td><td>6, 6</td><td>6, 6</td><td><b>6.0 / 15</b></td></tr>
+    <tr><td>Different chefs (4 Flay–Bourdain pairs)</td><td>13, 13, 13, 13</td><td>13, 14, 12, 13</td><td><b>13.0 / 15</b></td></tr>
+  </table></div>
+  <p>Every cross-chef pair scored between 12 and 14, and every same-chef pair scored 6. The biggest gaps were in flavor development and sauce preparation, and the differences matched each chef's style playbook:</p>
+  <div class="grid2">
+    <div class="card"><h4>Bobby Flay recipes</h4><p>High-heat searing, charring and crisping; thin cutlets with a breadcrumb crust; fruit or vegetables made separately as a bright relish or ragu; a fried egg yolk as the "sauce"; dishes built from separate, layered parts.</p></div>
+    <div class="card"><h4>Anthony Bourdain recipes</h4><p>French bistro technique; whole pieces hard-seared and finished in one pan; flavor built from the browned bits (fond) and deglazing; butter to finish the sauce; rustic skillet or gratin presentation.</p></div>
   </div>
+  <div class="callout"><p><b>Result:</b> switching chefs more than doubled the difference between recipes (13.0 vs 6.0 out of 15), so the chef choice changes the recipe in a consistent, recognizable way rather than through random variation.</p></div>
 
-  <h3>4.3 Where the AI can fail</h3>
+  <h3>4.4 Test 3: Style accuracy on unseen recipes</h3>
+  <p>For each chef we picked 2 real recipes that were left out of the knowledge base, gave the model the same ingredients and equipment, and compared its recipe to the original on technique, preparation, flavors and presentation (0–3 each, where 3 means a close match, for a total out of 12).</p>
+  <div class="tablewrap"><table>
+    <tr><th>Chef</th><th>Held-out recipe</th><th>Technique</th><th>Prep</th><th>Flavors</th><th>Presentation</th><th>Total</th><th>Notes</th></tr>
+    <tr><td>Bobby Flay</td><td>Shrimp and Grits</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>12/12</b></td><td>Slow-simmered grits, shrimp seared in rendered bacon fat, pan finished with lemon and scallions, served over cheddar grits.</td></tr>
+    <tr><td>Bobby Flay</td><td>Honey-Mustard Glazed Pork Chops</td><td>3</td><td>2</td><td>3</td><td>3</td><td><b>11/12</b></td><td>Hard sear and sweet-sharp glaze matched; garlic and thyme were used whole in the pan instead of minced into the glaze.</td></tr>
+    <tr><td>Anthony Bourdain</td><td>Korean Fried Chicken (<i>Appetites</i>)</td><td>2</td><td>3</td><td>3</td><td>3</td><td><b>11/12</b></td><td>Gochujang-honey-ginger glaze and garnish matched; used a dry cornstarch single fry and put the vodka in the glaze instead of a wet vodka batter and double fry.</td></tr>
+    <tr><td>Anthony Bourdain</td><td>Steak Tartare (<i>Les Halles</i>)</td><td>3</td><td>3</td><td>3</td><td>2</td><td><b>11/12</b></td><td>Kept the beef raw and hand-cut, made the yolk-mustard emulsion, toasted the baguette; skipped the ring-mold shaping.</td></tr>
+  </table></div>
+  <p>Without seeing the target recipes, retrieval found structurally similar references to borrow from. For example, it used Flay's Sweet and Spicy Steak for the pork chops and Bourdain's Caesar dressing for the tartare. It also respected the equipment input sensibly: with "Stovetop" selected for steak tartare, it used the pan only to toast the bread and never cooked the beef.</p>
+  <div class="callout"><p><b>Result:</b> 45 / 48 overall (94%): Flay 23/24, Bourdain 22/24. The main miss shows a limit of the approach: Bourdain's general pan-deglazing rule in the style playbook overrode the specialized frying method in the Korean fried chicken, so broad style rules can win over dish-specific technique.</p></div>
+
+  <h3>4.5 Limitations</h3>
+  <ul class="b">
+    <li>Sample sizes are small (6 responses in Test 1, 8 recipes in Test 2, 4 held-out recipes in Test 3), and scores were assigned by our team rather than blind outside raters.</li>
+    <li>Test 1 was run on the Bobby Flay model only, because both models share the same pipeline.</li>
+    <li>We did not run user testing of the prototype, so these results describe the AI's output, not how easy the app is to use.</li>
+  </ul>
+
+  <h3>4.6 Where the AI can fail</h3>
   <div class="tablewrap"><table>
     <tr><th>Failure</th><th>Consequence</th><th>How the design handles it</th></tr>
     <tr><td>Wrong ingredient detected</td><td>Recipe uses something the user doesn't have, or misses an allergen.</td><td>Confidence scores; low-confidence items start unchecked; required verification step; "Add something we missed."</td></tr>
@@ -354,7 +383,7 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
     <tr><td>Style is off or generic</td><td>The chef feature feels like a gimmick.</td><td>Style playbooks always in the prompt; RAG examples from real recipes; Tests 2 and 3.</td></tr>
   </table></div>
 
-  <h3>4.4 Ethical implications</h3>
+  <h3>4.7 Ethical implications</h3>
   <div class="grid2">
     <div class="card"><h4>Transparency</h4><p>Every recipe is labeled as AI-generated, and the chef badge says "Inspired by," not "by." The chat discloses that it is a bot. Users are never led to think a real chef wrote or approved the recipe.</p></div>
     <div class="card"><h4>Use of real chefs' names and work</h4><p>The app uses real chefs' names and a style learned from their published recipes. We cite the source of every reference recipe and generate new recipes rather than reproducing theirs. A public release would need permission from the chefs or their estates; Anthony Bourdain is no longer living, which makes consent from his estate especially important.</p></div>
@@ -376,11 +405,12 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
 <section class="s" id="conclusion">
   <p class="num">06</p>
   <h2>Conclusion and future work</h2>
-  <p>Chef AI shows that an ingredient-first cooking app can do more than search: by grounding an LLM in a specific chef's real recipes, it can write something new that still has a recognizable style, while the verification step and chat keep the user in control.</p>
+  <p>Chef AI shows that an ingredient-first cooking app can do more than search: by grounding an LLM in a specific chef's real recipes, it can write something new that still has a recognizable style, while the verification step and chat keep the user in control. In our tests the model followed every ingredient and constraint rule, switching chefs more than doubled the difference between recipes, and its recipes scored 45 of 48 against real chef recipes it had never seen.</p>
   <p>Next steps:</p>
   <ul class="b">
     <li>Connect the Colab models to the app through an API so the in-app chat uses the real models.</li>
     <li>Replace the simulated scan with a real ingredient-recognition model.</li>
+    <li>Test the prototype with real users, which we did not do for this version.</li>
     <li>Add more chefs (starting with Gordon Ramsay) and more food cultures.</li>
     <li>Add personalization: remembered pantry staples, dislikes and skill level, and a "use soon" flag for ingredients about to expire.</li>
   </ul>
@@ -391,9 +421,9 @@ footer{text-align:center;font-size:14px;color:var(--ink2);padding:40px 24px 60px
   <p class="num">07</p>
   <h2>Team</h2>
   <div class="team">
-    <div class="card"><h4>Josh Rocha</h4><p>UX/UI and front-end prototype (HTML/CSS/JS), image recognition design, Anthony Bourdain RAG notebook.</p></div>
-    <div class="card"><h4>Joshua Yepes</h4><p>UX/UI and front-end prototype (HTML/CSS/JS), image recognition design, Bobby Flay RAG notebook.</p></div>
-    <div class="card"><h4>Avery Kingsepp</h4><p>Evaluation: model testing (constraint following, chef distinctiveness, style fidelity) and user experience testing.</p></div>
+    <div class="card"><h4>Josh Rocha</h4><p>UX/UI and front-end prototype (HTML/CSS/JS), image recognition design, Anthony Bourdain RAG notebook, project blog.</p></div>
+    <div class="card"><h4>Joshua Yepes</h4><p>UX/UI and front-end prototype (HTML/CSS/JS), image recognition design, Bobby Flay RAG notebook, Test 3 (style accuracy on held-out recipes).</p></div>
+    <div class="card"><h4>Avery Kingsepp</h4><p>Evaluation: Test 1 (constraint following) and Test 2 (chef distinctiveness).</p></div>
   </div>
 </section>
 
